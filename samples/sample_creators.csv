@@ -1,0 +1,8 @@
+creator_id,creator_name,topic,fee_inr,fee_source,fee_date,recent_avg_views,median_forecast_views,history_count,risk,notes
+AG101,DelhiGlowStudio,Beauty & style,180000,Agency rate card Q2,2026-04-10,640000,610000,14,steady,Direct skincare creator; verified fee quote
+AG102,PriyaEveryday,Lifestyle,220000,Direct creator email,2026-04-12,920000,870000,22,steady,Strong engagement history
+AG103,TamilTechLab,Technology,160000,Partner network PDF,2026-04-15,510000,490000,9,volatile,Wide variance on launch videos
+AG104,StudioMinimal,How-to,150000,Direct creator email,2026-04-18,420000,,4,thin,Short history; quote valid 30 days
+AG101,DuplicateEntry,Beauty & style,190000,Duplicate sheet,2026-04-11,500000,480000,10,steady,Intentional duplicate ID for preview test
+AG105,MissingFeeDate,Beauty & style,200000,Agency rate card Q2,,400000,390000,8,steady,Intentional missing fee_date
+AG106,BadFeeCreator,Lifestyle,-50000,Agency rate card Q2,2026-04-10,300000,290000,6,steady,Intentional negative fee

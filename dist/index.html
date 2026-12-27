@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111e32">
+  <title>Spend It Right · Agency Campaign Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a class="logo" href="./index.html" aria-label="Spend It Right home">
+      <i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Spend It Right
+    </a>
+    <nav class="topnav">
+      <div id="workspaceControls" class="wsbar" hidden>
+        <label for="workspaceSelect" class="sr-only">Client workspace</label>
+        <select id="workspaceSelect" aria-label="Client workspace"></select>
+        <button id="newClientBtn" class="ghost sm" type="button">+ Client</button>
+      </div>
+      <button id="methodBtn" class="textbtn" type="button">Method &amp; data</button>
+      <button id="new" class="ghost" type="button" hidden>New plan</button>
+    </nav>
+  </div>
+</header>
+
+<div id="agencyNav" class="subnav" hidden>
+  <div class="wrap subnav-inner">
+    <div class="tabs" role="tablist" aria-label="Agency views">
+      <button class="tab active" role="tab" data-tab="plan" id="tabBtnPlan" type="button">Plan</button>
+      <button class="tab" role="tab" data-tab="compare" id="tabBtnCompare" type="button">Compare</button>
+      <button class="tab" role="tab" data-tab="import" id="tabBtnImport" type="button">Import CSV</button>
+      <button class="tab" role="tab" data-tab="results" id="tabBtnResults" type="button">Results &amp; Eval</button>
+    </div>
+    <div class="campbar">
+      <label for="campaignSelect" class="sr-only">Saved campaigns</label>
+      <select id="campaignSelect" aria-label="Saved campaigns"><option value="">No saved campaigns yet</option></select>
+      <span id="serverBadge" class="badge-mode">Offline mode</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ===== TAB 1: PLAN ===== -->
+  <div id="view-plan" class="view">
+    <section id="intro" class="intro">
+      <div>
+        <div class="eyebrow"><span class="tagicon"></span> Creator campaign planner</div>
+        <h1>Make every<br><em>rupee</em> count.</h1>
+        <p>Manage multiple client campaigns, import verified fee quotes, compare budget alternatives side by side, and approve auditable spending plans.</p>
+      </div>
+      <aside class="signal">
+        <div class="signalhead"><span>CREATOR SIGNAL</span><span class="plus">✳</span></div>
+        <h2>Forecast versus usual</h2>
+        <div class="legend"><i></i> Next post median <i></i> Recent 5-post avg</div>
+        <div id="chart"></div>
+        <small>Day-two predicted views (conditional on trending) · common scale</small>
+      </aside>
+    </section>
+
+    <section id="planHead" hidden>
+      <div class="planTitle">
+        <div>
+          <div class="eyebrow"><span class="tagicon"></span> Campaign allocation <span id="versionBadge" class="vbadge" hidden>v1</span></div>
+          <h1>Your spending plan.</h1>
+        </div>
+        <div class="stateGroup">
+          <span id="state" class="state">Draft for review</span>
+          <button id="reopenApprovedBtn" class="ghost sm" type="button" hidden>Reopen approved</button>
+        </div>
+      </div>
+      <p id="goal"></p>
+      <div id="audienceLine" class="metaLine" hidden></div>
+      <div id="notices" class="notices" hidden></div>
+      <div id="constraints" class="constraints" hidden></div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="briefbox">
+      <div class="formhead">
+        <label for="brief" id="briefLabel">What’s the campaign?</label>
+        <div class="formhead-right">
+          <label id="aiToggleWrap" class="aiToggle" hidden title="Use optional server-side AI API for complex requests">
+            <input type="checkbox" id="useAiToggle"> <span id="aiToggleLabel">AI Agent</span>
+          </label>
+          <span class="hint" id="formHint">Brief + budget</span>
+        </div>
+      </div>
+      <form id="form">
+        <textarea id="brief" rows="2" maxlength="1600" placeholder="Describe your launch and budget…" required></textarea>
+        <div class="formfoot">
+          <span id="formNote">You can ask questions, compare “what if” alternatives, or revise before approving.</span>
+          <button type="submit" id="send" class="primary">Build spending plan</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="commands" class="commands" hidden>
+      <button id="compare" type="button"></button>
+      <button id="revise" type="button">What if we cut budget in half?</button>
+      <button id="cutSix" type="button">Cut budget to ₹6 lakh</button>
+      <button id="openCompareTab" type="button">Open comparison view</button>
+      <button id="explain" type="button">Explain the risks</button>
+    </div>
+
+    <section id="feedback" class="feedback" aria-live="polite" hidden></section>
+
+    <section id="alternative" class="altcard" aria-live="polite" hidden>
+      <div class="altHead">
+        <div>
+          <span class="altbadge">HYPOTHETICAL ALTERNATIVE · Current draft unchanged</span>
+          <h2 id="altTitle">Alternative scenario</h2>
+        </div>
+        <div class="altActions">
+          <button id="openAltCompare" class="ghost sm" type="button">Side-by-side</button>
+          <button id="adoptAlt" class="primary" type="button">Adopt this alternative</button>
+          <button id="dismissAlt" class="ghost" type="button">Keep current plan</button>
+        </div>
+      </div>
+      <p id="altSummary"></p>
+      <div class="altGrid" id="altMetrics"></div>
+      <div class="altDiff" id="altDiff"></div>
+    </section>
+
+    <section id="decision" hidden>
+      <div class="sectiontitle">
+        <div>
+          <div class="eyebrow">Creator mix · fee source &amp; date shown</div>
+          <h2>Recommended posts</h2>
+        </div>
+        <button id="approve" class="primary" type="button">Approve plan</button>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead>
+            <tr>
+              <th>Creator / topic</th>
+              <th>Fee (source &amp; date)</th>
+              <th>Predicted day-two views</th>
+              <th>Why selected (fit · trend · risk)</th>
+            </tr>
+          </thead>
+          <tbody id="picks"></tbody>
+        </table>
+        <div id="empty" hidden></div>
+      </div>
+      <small class="footnote">One post per creator. Archive fees are simulated (₹10k increments); imported CSV quotes display their preserved source and date. Total views are summed per-post median predictions — <strong>not</strong> verified unique audience reach, demographics, or sales.</small>
+
+      <details id="versionsBox" hidden>
+        <summary>Version history &amp; approval records (<span id="versionCount">0</span>)</summary>
+        <div id="versionsList" class="versionsList"></div>
+      </details>
+
+      <details id="reasoning">
+        <summary>How the agents made this decision &amp; model limits</summary>
+        <div class="agents" id="agents"></div>
+      </details>
+
+      <details id="historyBox" hidden>
+        <summary>Conversation log (<span id="historyCount">0</span>)</summary>
+        <ol id="historyList" class="historyList"></ol>
+      </details>
+
+      <div id="approval" hidden>
+        <div>
+          <strong>Approved plan</strong>
+          <p id="approvalText"></p>
+        </div>
+        <button id="download" class="ghost" type="button">Download plan</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== TAB 2: COMPARE ===== -->
+  <div id="view-compare" class="view" hidden>
+    <div class="sectiontitle">
+      <div>
+        <div class="eyebrow"><span class="tagicon"></span> Side-by-side comparison</div>
+        <h2>Compare plans &amp; versions</h2>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="compareControls">
+        <div>
+          <label for="compareBase">Current / Plan A</label>
+          <select id="compareBase"></select>
+        </div>
+        <div>
+          <label for="compareTarget">Alternative / Plan B</label>
+          <select id="compareTarget"></select>
+        </div>
+        <div>
+          <label for="quickAltPct">Quick budget alternative</label>
+          <div class="inlineGroup">
+            <input id="quickAltPct" type="number" min="5" max="90" value="20" aria-label="Budget cut percentage">
+            <button id="buildQuickAlt" class="ghost" type="button">% lower preview</button>
+          </div>
+        </div>
+      </div>
+      <div id="compareEmpty" class="mutedBox" hidden>Create a campaign plan first, then compare a “what if” alternative or two saved versions side by side.</div>
+      <div id="compareBody" hidden>
+        <div id="tradeoffBanner" class="tradeoffBanner"></div>
+        <div class="compareGrid">
+          <div class="compCard" id="compCardA"></div>
+          <div class="compCard alt" id="compCardB"></div>
+        </div>
+        <div class="compDiffBox" id="compDiffBox"></div>
+        <div class="compActions" id="compActions">
+          <button id="adoptFromCompare" class="primary" type="button" hidden>Adopt Plan B as new draft version</button>
+          <button id="backToPlanBtn" class="ghost" type="button">Back to Plan</button>
+        </div>
+        <small class="footnote">Note: Forecast ranges shown are summed individual per-post 80% intervals (calibrated on April 2018 trending posts), not a calibrated portfolio-level interval.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3: IMPORT CSV ===== -->
+  <div id="view-import" class="view" hidden>
+    <div class="sectiontitle">
+      <div>
+        <div class="eyebrow"><span class="tagicon"></span> Agency data import</div>
+        <h2>Import roster, fee quotes &amp; post history</h2>
+      </div>
+      <div class="inlineGroup">
+        <a class="ghost linkBtn" href="/samples/sample_creators.csv" download="sample_creators.csv">Sample roster CSV</a>
+        <a class="ghost linkBtn" href="/samples/sample_posts.csv" download="sample_posts.csv">Sample posts CSV</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="notice"><strong>Privacy guarantee:</strong> Audience language, location, and demographics are <strong>never</strong> inferred from creator names. Every imported fee quote preserves its exact <code>fee_source</code> and <code>fee_date</code>.</div>
+      <div class="importForm">
+        <div class="importRow">
+          <div>
+            <label for="importType">Import type</label>
+            <select id="importType">
+              <option value="roster">Creator roster &amp; fee quotes</option>
+              <option value="posts">Historical post results</option>
+            </select>
+          </div>
+          <div>
+            <label for="importFile">Upload CSV file</label>
+            <input id="importFile" type="file" accept=".csv,text/csv">
+          </div>
+          <div class="inlineGroup" style="align-self:end;">
+            <button id="loadSampleBtn" class="ghost" type="button">Load sample CSV</button>
+            <button id="previewImportBtn" class="primary" type="button">Preview import</button>
+          </div>
+        </div>
+        <label for="importText">CSV content (paste or edit before preview)</label>
+        <textarea id="importText" rows="7" placeholder="creator_id,creator_name,topic,fee_inr,fee_source,fee_date,recent_avg_views,median_forecast_views,history_count,risk,notes"></textarea>
+      </div>
+      <div id="importFeedback" class="feedback" hidden></div>
+      <div id="importPreviewBox" hidden>
+        <div class="stats" id="importSummaryStats"></div>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr><th>Line</th><th>Status</th><th>ID / Name / Topic</th><th>Fee / Views</th><th>Source / Date</th><th>Validation flags</th></tr>
+            </thead>
+            <tbody id="importPreviewRows"></tbody>
+          </table>
+        </div>
+        <div class="compActions" style="margin-top:14px;">
+          <button id="commitImportBtn" class="primary" type="button">Commit valid rows only</button>
+          <span id="importCommitNote" class="hint"></span>
+        </div>
+      </div>
+      <div id="currentRosterSummary" style="margin-top:22px;"></div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 4: RESULTS & EVAL ===== -->
+  <div id="view-results" class="view" hidden>
+    <div class="sectiontitle">
+      <div>
+        <div class="eyebrow"><span class="tagicon"></span> Post-campaign tracking &amp; evaluation</div>
+        <h2>Actual results vs approved forecast</h2>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Record actual campaign results</h3>
+      <div id="resultsNoCamp" class="mutedBox">Create and approve a campaign first to record actual spend and views against the exact approved forecast.</div>
+      <form id="resultsForm" class="resultsForm" hidden>
+        <div class="resultsMeta" id="resultsMeta"></div>
+        <div class="resultsInputs">
+          <div>
+            <label for="actualSpend">Actual spend (₹)</label>
+            <input id="actualSpend" type="number" min="0" step="1" required>
+          </div>
+          <div>
+            <label for="actualViews">Actual total views</label>
+            <input id="actualViews" type="number" min="0" step="1" required>
+          </div>
+          <div>
+            <label for="actualPosts">Actual posts published</label>
+            <input id="actualPosts" type="number" min="0" step="1" required>
+          </div>
+          <div>
+            <label for="reportedDate">Reported date</label>
+            <input id="reportedDate" type="date" required>
+          </div>
+        </div>
+        <label for="resultNotes">Notes</label>
+        <input id="resultNotes" type="text" placeholder="e.g. Verified from client YouTube Studio screenshots">
+        <div style="margin-top:12px;">
+          <button id="saveResultsBtn" class="primary" type="submit">Save actual results</button>
+        </div>
+      </form>
+      <div id="resultsFeedback" class="feedback" hidden></div>
+      <div id="resultsComparison" hidden style="margin-top:18px;"></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px;">
+      <h3>Trained model vs recent-average baseline (same later posts)</h3>
+      <p id="evalSummaryText" class="muted"></p>
+      <div class="tablebox">
+        <table>
+          <thead>
+            <tr><th>Test slice (May 1 – Jun 12, 2018)</th><th>n</th><th>Trained HGB MAE</th><th>Recent avg MAE</th><th>Model MedAE</th><th>Recent MedAE</th><th>Model log-MAE</th><th>Recent log-MAE</th><th>MAE winner</th></tr>
+          </thead>
+          <tbody id="evalTableBody"></tbody>
+        </table>
+      </div>
+      <small class="footnote">All comparisons evaluate the exact same chronological held-out posts (`research/heldout_predictions.csv`). Lower error is better. Typical-post metrics (MedAE, log-MAE, bottom 90%) favor the trained model; extreme viral top-10% posts pull overall linear MAE toward recent average.</small>
+    </div>
+  </div>
+
+  <footer>
+    <span>Spend It Right · Agency Edition</span>
+    <span>Multi-client workspaces · Simulated archive fees labeled · Forecasts ≠ verified reach/sales</span>
+  </footer>
+</main>
+
+<dialog id="method">
+  <div class="modalHead">
+    <h2>Method &amp; data</h2>
+    <button class="ghost" id="close" type="button">Close</button>
+  </div>
+  <div id="methodBody"></div>
+</dialog>
+
+<dialog id="newClientDialog">
+  <div class="modalHead">
+    <h2>Create client workspace</h2>
+    <button class="ghost" id="closeClientDialog" type="button">Close</button>
+  </div>
+  <form id="newClientForm" style="display:grid;gap:10px;margin-top:10px;">
+    <label for="newClientName">Client name</label>
+    <input id="newClientName" type="text" required placeholder="e.g. GlowUp Skincare">
+    <label for="newClientIndustry">Industry (optional)</label>
+    <input id="newClientIndustry" type="text" placeholder="e.g. Beauty / D2C">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+      <input id="newClientSeed" type="checkbox" checked> Include baseline 2018 archive creators (44 simulated rows)
+    </label>
+    <div id="newClientError" class="feedback error" hidden></div>
+    <button class="primary" type="submit">Create workspace</button>
+  </form>
+</dialog>
+</body>
+</html>

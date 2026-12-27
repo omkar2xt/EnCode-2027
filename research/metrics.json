@@ -1,0 +1,208 @@
+{
+  "posts": 10393,
+  "creators": 1299,
+  "train": 7755,
+  "cal": 895,
+  "test": 1571,
+  "purged": 172,
+  "modelMAE": 479795,
+  "recentMAE": 469035,
+  "knownTest": 1482,
+  "knownModelMAE": 461422,
+  "knownRecentMAE": 450740,
+  "confidence": 0.8,
+  "coverage": 0.825,
+  "widthMedian": 793406,
+  "calLogRadius": 0.93526,
+  "coldCount": 89,
+  "coldMAE": 785745,
+  "highTailMAE": 2711992,
+  "sampleModelMAE": 491405,
+  "sampleRecentMAE": 757074,
+  "llmSample": 16,
+  "llmSeed": 2027,
+  "llmModelNote": "External unaided language-model session from original submission; exact model ID was not logged in the original repository bundle.",
+  "llmPromptFile": "research/llm_inputs.csv",
+  "trainingThrough": "2018-03-31",
+  "calibrationWindow": "2018-04-01 to 2018-04-28",
+  "testWindow": "2018-05-01 to 2018-06-12",
+  "llmMAE": 748770,
+  "replay": {
+    "weeks": 6,
+    "budget": 1000000,
+    "matched": 7,
+    "modelViews": 47709566,
+    "followerViews": 33853511,
+    "recentViews": 48041906,
+    "recentAdjustedViews": 48041906,
+    "modelSpend": 5580000,
+    "followerSpend": 5640000,
+    "recentSpend": 5580000,
+    "recentAdjustedSpend": 5580000,
+    "modelWinsVsFollowers": 5,
+    "modelWinsVsRecent": 0,
+    "recentWinsVsModel": 1,
+    "tiesVsRecent": 5,
+    "modelWins": 5
+  },
+  "broaderReplay": {
+    "600000": {
+      "avgEligible": 402,
+      "modelViews": 39973150,
+      "modelSpend": 3450000,
+      "recentViews": 54120893,
+      "recentSpend": 3480000,
+      "recentAdjustedViews": 43123207,
+      "recentAdjustedSpend": 3500000,
+      "modelWinsVsRecent": 1,
+      "modelWinsVsRecentAdjusted": 1
+    },
+    "1000000": {
+      "avgEligible": 402,
+      "modelViews": 86809260,
+      "modelSpend": 5930000,
+      "recentViews": 63150252,
+      "recentSpend": 5960000,
+      "recentAdjustedViews": 63150252,
+      "recentAdjustedSpend": 5830000,
+      "modelWinsVsRecent": 4,
+      "modelWinsVsRecentAdjusted": 4
+    },
+    "2000000": {
+      "avgEligible": 402,
+      "modelViews": 106661609,
+      "modelSpend": 11930000,
+      "recentViews": 116821319,
+      "recentSpend": 11810000,
+      "recentAdjustedViews": 124934635,
+      "recentAdjustedSpend": 11950000,
+      "modelWinsVsRecent": 3,
+      "modelWinsVsRecentAdjusted": 2
+    }
+  },
+  "diagnostics": {
+    "sklearnVersion": "1.9.0",
+    "modelMedAE": 143205,
+    "recentMeanMedAE": 158930,
+    "recentMedianMAE": 480901,
+    "recentMedianMedAE": 143329,
+    "modelLogMAE": 0.5367,
+    "recentMeanLogMAE": 0.5406,
+    "recentMedianLogMAE": 0.5497,
+    "modelMeanError": -236089,
+    "recentMeanError": -81856,
+    "modelMedianRatio": 1.03,
+    "recentMedianRatio": 1.052,
+    "byOutcome": {
+      "bottom50": {
+        "count": 786,
+        "modelMAE": 126118,
+        "recentMeanMAE": 148723,
+        "recentMedianMAE": 129946,
+        "modelLogMAE": 0.5063,
+        "recentMeanLogMAE": 0.5413
+      },
+      "middle40": {
+        "count": 627,
+        "modelMAE": 360661,
+        "recentMeanMAE": 418415,
+        "recentMedianMAE": 417760,
+        "modelLogMAE": 0.5039,
+        "recentMeanLogMAE": 0.5161
+      },
+      "top10Viral": {
+        "count": 158,
+        "modelMAE": 2711992,
+        "recentMeanMAE": 2263365,
+        "recentMedianMAE": 2477359,
+        "modelLogMAE": 0.8181,
+        "recentMeanLogMAE": 0.634
+      }
+    },
+    "byHistory": {
+      "cold0": {
+        "count": 89,
+        "modelMAE": 785745,
+        "recentMeanMAE": 773684,
+        "recentMedianMAE": 773684,
+        "modelLogMAE": 1.0143,
+        "recentMeanLogMAE": 0.9897
+      },
+      "thin1to2": {
+        "count": 145,
+        "modelMAE": 730640,
+        "recentMeanMAE": 740916,
+        "recentMedianMAE": 740916,
+        "modelLogMAE": 0.6597,
+        "recentMeanLogMAE": 0.6957
+      },
+      "early3to5": {
+        "count": 217,
+        "modelMAE": 571431,
+        "recentMeanMAE": 575118,
+        "recentMedianMAE": 537210,
+        "modelLogMAE": 0.6093,
+        "recentMeanLogMAE": 0.6107
+      },
+      "mid6to20": {
+        "count": 525,
+        "modelMAE": 409971,
+        "recentMeanMAE": 377603,
+        "recentMedianMAE": 403440,
+        "modelLogMAE": 0.5039,
+        "recentMeanLogMAE": 0.5054
+      },
+      "established21plus": {
+        "count": 595,
+        "modelMAE": 401090,
+        "recentMeanMAE": 399196,
+        "recentMedianMAE": 421554,
+        "modelLogMAE": 0.4377,
+        "recentMeanLogMAE": 0.4411
+      }
+    },
+    "innerValidation": {
+      "trainCount": 6380,
+      "valCount": 1318,
+      "valWindow": "2018-03-01 to 2018-03-29",
+      "candidates": [
+        {
+          "name": "Recent 5-post mean",
+          "valMAE": 481470,
+          "valMedAE": 137144,
+          "valLogMAE": 0.6189
+        },
+        {
+          "name": "Recent 5-post median",
+          "valMAE": 475107,
+          "valMedAE": 132652,
+          "valLogMAE": 0.6282
+        },
+        {
+          "name": "HGB quantile=0.5 (selected)",
+          "valMAE": 462569,
+          "valMedAE": 134705,
+          "valLogMAE": 0.5925
+        },
+        {
+          "name": "HGB squared_error (log)",
+          "valMAE": 470331,
+          "valMedAE": 141837,
+          "valLogMAE": 0.6029
+        },
+        {
+          "name": "HGB absolute_error (log)",
+          "valMAE": 463870,
+          "valMedAE": 133090,
+          "valLogMAE": 0.5957
+        },
+        {
+          "name": "HGB quantile=0.5 (31 leaves)",
+          "valMAE": 468111,
+          "valMedAE": 134689,
+          "valLogMAE": 0.5955
+        }
+      ]
+    }
+  }
+}
